@@ -1,20 +1,35 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { NavigationContainer } from "@react-navigation/native";
+import { Ionicons } from '@expo/vector-icons';  
+import Home from "./src/Pages/Home";
+import Comprar from "./src/Pages/Comprar";
+
+const Tab = createBottomTabNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+    <NavigationContainer>
+      <Tab.Navigator>
+        <Tab.Screen 
+        name="Home" 
+        component={Home} 
+        options={{
+          tabBarIcon: ({ color, size }) => {
+            return <Ionicons name="home" size={size} color={color} />;
+          }
+        }}
+        />
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+        <Tab.Screen 
+        name="Comprar" 
+        component={Comprar} 
+        options={{
+          tabBarIcon: ({ color, size }) => {
+            return <Ionicons name="cart" size={size} color={color} />;
+          }
+        }}
+        />
+      </Tab.Navigator>
+    </NavigationContainer>
+  )
+}
